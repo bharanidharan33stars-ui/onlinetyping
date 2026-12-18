@@ -1,10 +1,9 @@
 ﻿import type { MetadataRoute } from "next";
-import { cacheLife } from "next/cache";
 import { SITE_URL } from "@/src/lib/seo/site";
 
-export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
-  "use cache";
-  cacheLife("days");
+export const dynamic = "force-static";
+
+export default function sitemap(): MetadataRoute.Sitemap {
 
   const routes = [
     "",
